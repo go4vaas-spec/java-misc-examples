@@ -1,7 +1,13 @@
 #!/bin/bash
-# Compile and run examples. Usage: ./run.sh [ClassName]   (default: RunAll)
+# Compile and run examples.
+# Usage: ./run.sh                          -> collections.RunAll
+#        ./run.sh MapExamples              -> collections.MapExamples
+#        ./run.sh streams.CollectorsExamples
+#        ./run.sh streams.RunAllStreams
 set -e
 cd "$(dirname "$0")"
-mkdir -p out
-javac -d out src/collections/*.java
-java -cp out "collections.${1:-RunAll}"
+rm -rf out && mkdir -p out
+javac -d out $(find src -name '*.java')
+CLASS="${1:-RunAll}"
+case "$CLASS" in *.*) ;; *) CLASS="collections.$CLASS" ;; esac
+java -cp out "$CLASS"
